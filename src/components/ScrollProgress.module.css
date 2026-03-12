@@ -1,0 +1,17 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: calc(var(--z-nav) + 1);
+  background: rgba(17, 17, 17, 0.05);
+  pointer-events: none;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--bmw-blue), var(--bmw-light-blue), var(--bmw-red));
+  box-shadow: 0 0 12px rgba(0, 102, 177, 0.24);
+  transition: width 0.1s linear;
+}
