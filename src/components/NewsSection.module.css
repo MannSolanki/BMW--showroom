@@ -1,6 +1,6 @@
 .section {
   padding: 120px 0;
-  background: var(--surface-alt);
+  background: linear-gradient(180deg, #e8edf3 0%, #f5f8fb 100%);
 }
 
 .header {
@@ -103,6 +103,7 @@
   overflow: hidden;
   border-radius: 16px;
   background: var(--surface);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-soft);
   opacity: 0;
   transform: translateY(20px);
@@ -124,7 +125,7 @@
 .visual {
   position: relative;
   aspect-ratio: 16 / 8;
-  background: linear-gradient(135deg, #ffffff, #edf4f9);
+  background: linear-gradient(135deg, #f8fafc, #e7edf4);
 }
 
 .cardFeatured .visual {
@@ -276,7 +277,7 @@
   padding: 14px 34px;
   border: 2px solid var(--bmw-blue);
   border-radius: 6px;
-  background: var(--surface);
+  background: #ffffff;
   color: var(--bmw-blue);
   font-family: var(--font-mono);
   font-size: 0.74rem;

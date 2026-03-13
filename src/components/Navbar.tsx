@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import styles from './Navbar.module.css';
 
 const navLinks = [
@@ -10,10 +11,13 @@ const navLinks = [
 ];
 
 export const Navbar: React.FC = () => {
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const menuRef = useRef<HTMLDivElement>(null);
+  const isHomeRoute = location.pathname === '/';
+  const activeNavSection = isHomeRoute ? activeSection : 'gallery';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -22,6 +26,11 @@ export const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (!isHomeRoute) {
+      setActiveSection('gallery');
+      return;
+    }
+
     const sections = document.querySelectorAll('section[id], div[id]');
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,7 +43,7 @@ export const Navbar: React.FC = () => {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isHomeRoute]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -58,59 +67,67 @@ export const Navbar: React.FC = () => {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.hash, location.pathname]);
+
   const handleNavClick = useCallback((href: string) => {
     setMenuOpen(false);
+    setActiveSection(href.slice(1));
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
   return (
     <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`} role="banner">
       <div className={styles.inner}>
-        <a
-          href="#hero"
+        <Link
+          to="/"
           className={styles.logo}
           aria-label="BMW Fan Site - Return to homepage"
           onClick={(event) => {
+            if (!isHomeRoute) return;
             event.preventDefault();
             handleNavClick('#hero');
           }}
         >
-          <span>B</span>
-          <span className={styles.logoAccent}>M</span>
-          <span>W</span>
-        </a>
+          <span className={styles.logoB}>B</span>
+          <span className={styles.logoM}>M</span>
+          <span className={styles.logoW}>W</span>
+        </Link>
 
         <nav aria-label="Main navigation" className={styles.desktopNav}>
           <ul role="list" className={styles.navList}>
             {navLinks.map(({ href, label }) => (
               <li key={href}>
-                <a
-                  href={href}
-                  className={`${styles.navLink} ${activeSection === href.slice(1) ? styles.navLinkActive : ''}`}
+                <Link
+                  to={{ pathname: '/', hash: href }}
+                  className={`${styles.navLink} ${activeNavSection === href.slice(1) ? styles.navLinkActive : ''}`}
                   onClick={(event) => {
+                    if (!isHomeRoute) return;
                     event.preventDefault();
                     handleNavClick(href);
                   }}
-                  aria-current={activeSection === href.slice(1) ? 'page' : undefined}
+                  aria-current={activeNavSection === href.slice(1) ? 'page' : undefined}
                 >
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <a
-          href="#contact"
+        <Link
+          to={{ pathname: '/', hash: '#contact' }}
           className={styles.ctaBtn}
           onClick={(event) => {
+            if (!isHomeRoute) return;
             event.preventDefault();
             handleNavClick('#contact');
           }}
           aria-label="Configure your BMW"
         >
           Configure
-        </a>
+        </Link>
 
         <button
           className={`${styles.menuBtn} ${menuOpen ? styles.menuBtnOpen : ''}`}
@@ -141,17 +158,18 @@ export const Navbar: React.FC = () => {
                 className={styles.mobileNavItem}
                 style={{ transitionDelay: menuOpen ? `${index * 60}ms` : '0ms' }}
               >
-                <a
-                  href={href}
+                <Link
+                  to={{ pathname: '/', hash: href }}
                   className={styles.mobileNavLink}
                   onClick={(event) => {
+                    if (!isHomeRoute) return;
                     event.preventDefault();
                     handleNavClick(href);
                   }}
                 >
                   <span className={styles.mobileNavIndex}>{`0${index + 1}`}</span>
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

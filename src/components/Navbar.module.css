@@ -29,21 +29,34 @@
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   color: var(--text-primary);
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  transition: color var(--duration-base) var(--ease-out);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .logo:hover {
-  color: var(--bmw-blue);
+  transform: translateY(-1px);
 }
 
-.logoAccent {
-  color: var(--bmw-blue);
+.logoB {
+  color: #0066b1;
+}
+
+.logoM {
+  color: #e2231a;
+}
+
+.logoW {
+  color: #888888;
 }
 
 .desktopNav {

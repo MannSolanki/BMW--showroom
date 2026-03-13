@@ -1,7 +1,7 @@
 .section {
   position: relative;
   padding: 120px 0;
-  background: var(--surface);
+  background: linear-gradient(180deg, #eef2f6 0%, #f8fafc 100%);
   overflow: hidden;
 }
 
@@ -127,6 +127,12 @@
 
 .formPanel {
   min-width: 0;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(14px);
 }
 
 .form {
@@ -165,7 +171,7 @@
   padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--surface);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   color: var(--text-primary);
   font-size: 1rem;
   outline: none;
@@ -247,7 +253,7 @@ select.input option {
   margin-top: 2px;
   border: 1px solid rgba(0, 102, 177, 0.3);
   border-radius: 6px;
-  background: var(--surface);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -391,7 +397,7 @@ select.input option {
   padding: 12px 24px;
   border: 2px solid var(--bmw-blue);
   border-radius: 6px;
-  background: var(--surface);
+  background: #ffffff;
   color: var(--bmw-blue);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -420,5 +426,9 @@ select.input option {
 
   .row {
     grid-template-columns: 1fr;
+  }
+
+  .formPanel {
+    padding: 24px;
   }
 }

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Fallback car image</title>
+  <desc id="desc">Stylized BMW-inspired fallback graphic used when a remote car image fails to load.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7fafc" />
+      <stop offset="100%" stop-color="#dde7f0" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0066b1" />
+      <stop offset="50%" stop-color="#00aeef" />
+      <stop offset="100%" stop-color="#e2231a" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)" rx="36" />
+  <circle cx="987" cy="132" r="128" fill="#0066b1" fill-opacity="0.08" />
+  <circle cx="168" cy="560" r="146" fill="#00aeef" fill-opacity="0.08" />
+  <rect x="120" y="520" width="960" height="10" rx="5" fill="#c9d4df" />
+  <path d="M278 399c20-73 92-133 178-149l145-27c47-9 96-3 139 18l126 61c24 12 44 31 56 55l38 78H220l58-36z" fill="#1d2732"/>
+  <path d="M380 263h196c39 0 78 10 112 29l64 37H327c16-34 29-53 53-66z" fill="#3c4d5f"/>
+  <path d="M320 439h560c28 0 50 22 50 50v8H270v-8c0-28 22-50 50-50z" fill="#101820"/>
+  <circle cx="374" cy="503" r="63" fill="#111111"/>
+  <circle cx="374" cy="503" r="28" fill="#9aa7b3"/>
+  <circle cx="824" cy="503" r="63" fill="#111111"/>
+  <circle cx="824" cy="503" r="28" fill="#9aa7b3"/>
+  <rect x="310" y="171" width="580" height="8" rx="4" fill="url(#accent)" />
+  <text x="600" y="150" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#334155" letter-spacing="8">
+    BMW SHOWCASE
+  </text>
+  <text x="600" y="587" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#556575" letter-spacing="4">
+    REMOTE IMAGE UNAVAILABLE
+  </text>
+</svg>

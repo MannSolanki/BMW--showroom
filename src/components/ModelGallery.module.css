@@ -1,6 +1,6 @@
 .section {
   padding: 120px 0;
-  background: var(--surface-alt);
+  background: transparent;
 }
 
 .header {
@@ -50,44 +50,86 @@
   line-height: 1.8;
 }
 
-.filters {
+.filterBar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 36px;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right, rgba(0, 174, 239, 0.12), transparent 34%),
+    linear-gradient(135deg, #313c49 0%, #25303b 55%, #1f2933 100%);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.filterBtn {
-  padding: 10px 18px;
-  border: 1px solid var(--border);
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-secondary);
+  background: linear-gradient(180deg, rgba(60, 72, 86, 0.9), rgba(39, 50, 62, 0.94));
+  color: rgba(255, 255, 255, 0.92);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.3s ease;
+  overflow: hidden;
+  transition:
+    transform 0.28s var(--ease-out),
+    border-color 0.28s ease,
+    color 0.28s ease,
+    background 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
-.filterBtn:hover {
-  color: var(--bmw-blue);
-  border-color: rgba(0, 102, 177, 0.26);
+.filterButton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0, 102, 177, 0.22), rgba(0, 174, 239, 0.18), rgba(226, 39, 38, 0.2));
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.filterButton:hover,
+.filterButton:focus-visible {
   transform: translateY(-2px);
+  border-color: rgba(0, 174, 239, 0.44);
+  color: var(--white);
+  box-shadow: 0 16px 34px rgba(0, 102, 177, 0.18);
+  outline: none;
 }
 
-.filterActive {
-  background: var(--bmw-blue);
-  border-color: var(--bmw-blue);
-  color: var(--white) !important;
-  box-shadow: var(--shadow-blue);
+.filterButton:hover::before,
+.filterButton:focus-visible::before {
+  opacity: 1;
+}
+
+.filterButtonActive {
+  border-color: rgba(0, 174, 239, 0.5);
+  background: linear-gradient(135deg, rgba(58, 70, 84, 0.96), rgba(31, 41, 51, 0.98));
+  color: var(--white);
+  box-shadow:
+    0 18px 36px rgba(0, 102, 177, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.filterButtonActive::before {
+  opacity: 1;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
   gap: 24px;
 }
 
@@ -95,11 +137,17 @@
   position: relative;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(52, 63, 76, 0.98) 0%, rgba(31, 41, 51, 0.98) 100%);
   box-shadow: var(--shadow-soft);
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out), box-shadow 0.3s ease;
+  transition:
+    opacity 0.65s var(--ease-out),
+    transform 0.65s var(--ease-out),
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
   cursor: pointer;
 }
 
@@ -115,20 +163,38 @@
   transform: translateY(0);
 }
 
+.cardFilteredOut {
+  opacity: 0 !important;
+  transform: translateY(20px) scale(0.97) !important;
+  filter: saturate(0.78);
+  pointer-events: none;
+}
+
+.cardHidden {
+  display: none;
+}
+
 .visual {
   position: relative;
-  aspect-ratio: 16 / 10;
-  padding: 16px;
-  background: linear-gradient(180deg, #ffffff 0%, #eef3f7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  padding: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(0, 102, 177, 0.12), transparent 58%),
+    linear-gradient(180deg, #34404d 0%, #212b35 100%);
 }
 
 .carImage {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   border-radius: 12px;
   transform: scale(1);
-  transition: transform 0.3s ease, filter 0.3s ease;
+  transition: transform 0.4s ease, filter 0.4s ease;
 }
 
 .carImageHovered {
@@ -167,9 +233,9 @@
   left: 28px;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 102, 177, 0.16);
-  color: var(--bmw-blue);
+  background: rgba(15, 15, 15, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
@@ -205,19 +271,158 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.58);
 }
 
 .modelName {
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   font-size: 2rem;
-  color: var(--text-primary);
+  color: var(--white);
+}
+
+.pricingPanel {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(0, 102, 177, 0.28);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(0, 174, 239, 0.08), transparent 32%),
+    linear-gradient(180deg, rgba(55, 67, 80, 0.98) 0%, rgba(33, 43, 53, 0.98) 100%);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pricingPanelHovered,
+.card:hover .pricingPanel,
+.card:focus-visible .pricingPanel {
+  transform: translateY(-2px);
+  border-color: rgba(0, 174, 239, 0.44);
+  box-shadow:
+    0 16px 30px rgba(0, 102, 177, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.priceLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.priceLine + .priceLine {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.priceLabel {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.priceValue {
+  position: relative;
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--white);
+  padding-bottom: 6px;
+}
+
+.priceValue::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bmw-blue), var(--bmw-light-blue));
+}
+
+.priceValueAnimated {
+  animation: pricePulse 0.42s var(--ease-out);
+}
+
+.priceNote {
+  margin-top: 12px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.citySelectorWrap {
+  margin-bottom: 14px;
+}
+
+.selectorLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.citySelector {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #3a4652 0%, #28333e 100%);
+  color: var(--white);
+  appearance: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.citySelector:focus-visible {
+  border-color: rgba(0, 102, 177, 0.8);
+  box-shadow:
+    0 0 0 3px rgba(0, 102, 177, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  outline: none;
+}
+
+.availabilityCard {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--bmw-blue);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(58, 71, 84, 0.94) 0%, rgba(34, 44, 54, 0.96) 100%);
+}
+
+.availabilityLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.availabilityValue {
+  color: var(--white);
+  font-size: 1rem;
 }
 
 .tagline {
   margin-bottom: 22px;
   font-size: 0.95rem;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.78);
   line-height: 1.7;
 }
 
@@ -238,7 +443,7 @@
   font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: var(--white);
 }
 
 .specKey {
@@ -248,73 +453,220 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.58);
 }
 
 .specDivider {
   width: 1px;
   height: 30px;
-  background: var(--border);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-top: 16px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.price {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-}
-
-.price strong {
-  color: var(--text-primary);
-}
-
-.arrow {
+.primaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid;
-  font-size: 0.85rem;
-  transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.card:hover .arrow,
-.card:focus-visible .arrow {
-  background: rgba(0, 102, 177, 0.08);
-  transform: translateX(4px) scale(1.03);
-}
-
-.resultCount {
-  margin-top: 24px;
+  min-width: 148px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bmw-blue) 0%, var(--bmw-blue) 50%, var(--bmw-red) 100%);
+  background-size: 200% 100%;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-secondary);
-  text-align: right;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(0, 102, 177, 0.24);
+  transition: transform 0.3s ease, background-position 0.3s ease, box-shadow 0.3s ease;
+}
+
+.primaryButton:hover,
+.primaryButton:focus-visible {
+  background-position: 100% 0;
+  box-shadow: 0 18px 34px rgba(0, 102, 177, 0.32);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.featurePanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+  gap: 28px;
+  margin-top: 40px;
+  padding: 28px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(0, 102, 177, 0.16), transparent 34%),
+    linear-gradient(180deg, #2e3946 0%, #1f2933 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.featureStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #374250 0%, #232d38 100%);
+}
+
+.featureBody {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.featureHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.featureLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bmw-blue);
+}
+
+.featureTitle {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  color: var(--white);
+}
+
+.featureIntro {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.8;
+}
+
+.featureSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.featureSpecs span {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.galleryThumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #374250 0%, #25303b 100%);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.galleryThumb:hover,
+.galleryThumb:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(0, 102, 177, 0.28);
+  box-shadow: var(--shadow-soft);
+  outline: none;
+}
+
+.galleryThumbActive {
+  border-color: rgba(0, 102, 177, 0.42);
+  box-shadow: 0 14px 28px rgba(0, 102, 177, 0.12);
+}
+
+@keyframes pricePulse {
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.carGalleryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
 }
 
 @media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .featurePanel {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
+  .filterBar {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .filterButton {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
   .grid {
     grid-template-columns: 1fr;
   }
 
   .visual {
-    aspect-ratio: 16 / 11;
+    height: 240px;
+  }
+
+  .priceLine {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .featurePanel {
+    padding: 22px;
+  }
+
+  .featureStage {
+    min-height: 260px;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

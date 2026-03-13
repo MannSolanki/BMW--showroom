@@ -1,16 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { heroSlides } from '@/data';
-import { carImageByModelId } from '@/assets/cars/generated';
+import { carModels, heroSlides } from '@/data';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { handleCarImageError } from '@/utils/carImage';
 import { CarSilhouette } from './CarSilhouette';
 import styles from './HeroCarousel.module.css';
 
 const SLIDE_DURATION = 6000;
-const heroImages = [
-  carImageByModelId['m3-competition'],
-  carImageByModelId['5-series'],
-  carImageByModelId['7-series'],
-];
+const heroImages = carModels.slice(0, heroSlides.length).map((model) => model.mainImage);
 
 export const HeroCarousel: React.FC = () => {
   const [current, setCurrent] = useState(0);
@@ -65,7 +61,13 @@ export const HeroCarousel: React.FC = () => {
 
       <div className={styles.carWrap} aria-hidden="true">
         {image ? (
-          <img src={image} alt="" className={styles.carImage} />
+          <img
+            src={image}
+            alt=""
+            className={styles.carImage}
+            referrerPolicy="no-referrer"
+            onError={handleCarImageError}
+          />
         ) : (
           <CarSilhouette color={slide.accentColor} className={styles.carSvg} aria-hidden />
         )}
@@ -94,16 +96,18 @@ export const HeroCarousel: React.FC = () => {
 
         <div className={styles.actions}>
           <button
-            className={styles.btnPrimary}
+            className={`bmw-stripe-host ${styles.btnPrimary}`}
             onClick={() => document.querySelector('#gallery')?.scrollIntoView({ behavior: 'smooth' })}
             aria-label={`${slide.cta} - Explore models`}
           >
+            <span className="bmw-stripe bmw-stripe-bottom" aria-hidden="true" />
             {slide.cta}
           </button>
           <button
-            className={styles.btnSecondary}
+            className={`bmw-stripe-host ${styles.btnSecondary}`}
             onClick={() => document.querySelector('#heritage')?.scrollIntoView({ behavior: 'smooth' })}
           >
+            <span className="bmw-stripe bmw-stripe-bottom" aria-hidden="true" />
             {slide.ctaSecondary ?? 'Our Heritage'}
           </button>
         </div>

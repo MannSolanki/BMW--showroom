@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ContactForm } from '@/components/ContactForm';
 import { Footer } from '@/components/Footer';
 import { HeroCarousel } from '@/components/HeroCarousel';
@@ -8,6 +9,7 @@ import { NewsSection } from '@/components/NewsSection';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { StatsBar } from '@/components/StatsBar';
 import { Timeline } from '@/components/Timeline';
+import { CarDetails } from '@/pages/CarDetails';
 
 function useParticles(canvasId: string) {
   const animationRef = useRef<number>();
@@ -90,9 +92,9 @@ function MarqueeStrip() {
     <div
       style={{
         padding: '28px 0',
-        background: 'linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%)',
-        borderTop: '1px solid #e5e5e5',
-        borderBottom: '1px solid #e5e5e5',
+        background: 'linear-gradient(180deg, #f7f9fc 0%, #e8edf3 100%)',
+        borderTop: '1px solid #dbe3ec',
+        borderBottom: '1px solid #dbe3ec',
         overflow: 'hidden',
       }}
       aria-hidden="true"
@@ -112,7 +114,7 @@ function MarqueeStrip() {
                 fontSize: '3.4rem',
                 fontWeight: 700,
                 color: 'transparent',
-                WebkitTextStroke: '1px rgba(17, 17, 17, 0.16)',
+                WebkitTextStroke: '1px rgba(17, 17, 17, 0.2)',
                 padding: '0 44px',
                 letterSpacing: '0.03em',
                 flexShrink: 0,
@@ -146,6 +148,29 @@ function MarqueeStrip() {
 }
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [location.hash, location.pathname]);
+
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/cars/:carId" element={<CarDetails />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+function HomePage() {
   useParticles('heroCanvas');
 
   return (

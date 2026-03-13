@@ -10,13 +10,22 @@ export interface HeroSlide {
 }
 
 // ─── Car Model ─────────────────────────────────────────────────────────────
-export type ModelSeries = 'M' | '3' | '5' | '7' | 'X' | 'i' | 'Z';
+export type ModelSeries = 'M' | '3' | '5' | '7' | '8' | 'X' | 'i' | 'Z';
+export type CarCategory = 'm' | 'z' | 'i' | 'x' | 'standard';
+export interface IndianPricing {
+  exShowroom: number;
+  onRoadEstimate: number;
+}
 
 export interface CarModel {
   id: string;
+  brand: string;
   name: string;
-  image: string | null;
+  mainImage: string | null;
+  gallery: string[];
+  description: string;
   series: ModelSeries;
+  category: CarCategory;
   year: number;
   horsepower: number;
   torque: number;
@@ -24,7 +33,7 @@ export interface CarModel {
   topSpeed: number;
   drivetrain: 'RWD' | 'AWD' | 'xDrive' | 'eDrive';
   bodyStyle: 'Sedan' | 'Coupe' | 'SUV' | 'Convertible' | 'Wagon' | 'Roadster';
-  price: string;
+  pricingIndia: IndianPricing;
   engine: string;
   color: string;
   tagline: string;
@@ -65,4 +74,4 @@ export interface ContactFormData {
 export type FormErrors = Partial<Record<keyof ContactFormData, string>>;
 
 // ─── Filter ─────────────────────────────────────────────────────────────────
-export type GalleryFilter = 'All' | ModelSeries;
+export type GalleryFilter = 'all' | CarCategory;
