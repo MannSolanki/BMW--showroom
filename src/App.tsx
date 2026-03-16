@@ -184,10 +184,10 @@ function HomePage() {
 
       <main id="main-content">
         <HeroCarousel />
+        <Timeline />
         <StatsBar />
         <MarqueeStrip />
         <ModelGallery />
-        <Timeline />
         <NewsSection />
         <ContactForm />
       </main>
